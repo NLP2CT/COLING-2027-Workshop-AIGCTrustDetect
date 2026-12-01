@@ -52,8 +52,8 @@ button{font-family:inherit}
 <div style="position: relative">
 <button type="button" onClick="{{toggleTasks}}" aria-expanded="{{tasksExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #2A313C; font-size: 16px; font-weight: 400; cursor: pointer">Shared Tasks<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
 <sc-if value="{{tasksOpen}}" hint-placeholder-val="{{false}}">
-<div class="rise" style="position: absolute; top: 100%; right: 0; z-index: 30; min-width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column; white-space: nowrap">
-<a href="shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Overview</a>
+<div class="rise" style="position: absolute; top: 100%; right: 0; z-index: 30; width: clamp(100%, 24vw, 290px); box-sizing: border-box; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column; overflow-wrap: anywhere">
+<a href="shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Overview and Call for Participation</a>
 <a href="shared-tasks/track1" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 1</a>
 <a href="shared-tasks/track2" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 2</a>
 <a href="shared-tasks/track3" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 3</a>
