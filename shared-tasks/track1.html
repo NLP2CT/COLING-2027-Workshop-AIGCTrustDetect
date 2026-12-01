@@ -28,6 +28,21 @@ button{font-family:inherit}
 .rise{animation:rise 420ms ease both}
 .brand-lockup{flex-wrap:wrap}
 .workshop-logo{display:block;width:290px;max-width:100%;height:auto}
+.task-contents{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:12px 16px;background:#FFFFFF;border:1px solid #DDDEE0}
+.task-contents a{display:inline-flex;align-items:center;min-height:44px}
+.task-details{font-size:17px;line-height:1.7}
+.task-details h3{margin:20px 0 8px;font-size:19px}
+.task-details p{margin:0 0 12px}
+.task-details p:last-child{margin-bottom:0}
+.task-details ul{margin:0;padding-left:24px}
+.task-details li+li{margin-top:6px}
+.task-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55}
+.task-table th,.task-table td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #CECFD1}
+.task-table thead{background:#FFFFFF}
+.task-example{margin:0 0 16px;padding:12px 16px;overflow-x:auto;background:#FFFFFF;border:1px solid #DDDEE0;font-size:14px;line-height:1.55}
+.task-faq details{padding:10px 0;border-bottom:1px solid #CECFD1}
+.task-faq summary{cursor:pointer;font-weight:600}
+.task-faq details p{margin:6px 0 0}
 @media (max-width: 700px){.brand-lockup{gap:4px 10px}.brand-divider{display:none}.conference-logo{height:48px!important}.workshop-logo{width:260px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -48,12 +63,15 @@ button{font-family:inherit}
 </div>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 16px">
 <a href="../" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A313C; text-decoration: none; border-bottom: 2px solid transparent; font-weight: 400">Home</a>
+<a href="../call-for-papers" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A313C; text-decoration: none; border-bottom: 2px solid transparent; font-weight: 400">Call for Papers</a>
 <div style="position: relative">
-<button onClick="{{toggleCalls}}" aria-expanded="{{callsExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid #0156AA; background: transparent; color: #2A313C; font-size: 16px; font-weight: 700; cursor: pointer">Calls<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
-<sc-if value="{{callsOpen}}" hint-placeholder-val="{{false}}">
-<div class="rise" style="position: absolute; top: 100%; left: -12px; z-index: 30; min-width: 210px; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column">
-<a href="../call-for-papers" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #2A313C; font-weight: 400; text-decoration: none">Call for Papers</a>
-<a href="../shared-tasks" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #0156AA; font-weight: 700; text-decoration: none">Shared Tasks</a>
+<button type="button" onClick="{{toggleTasks}}" aria-expanded="{{tasksExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid #0156AA; background: transparent; color: #2A313C; font-size: 16px; font-weight: 700; cursor: pointer">Shared Tasks<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
+<sc-if value="{{tasksOpen}}" hint-placeholder-val="{{false}}">
+<div class="rise" style="position: absolute; top: 100%; right: 0; z-index: 30; min-width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column; white-space: nowrap">
+<a href="../shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Overview</a>
+<a href="../shared-tasks/track1" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #0156AA; font-weight: 700; text-decoration: none">Task 1</a>
+<a href="../shared-tasks/track2" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 2</a>
+<a href="../shared-tasks/track3" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 3</a>
 </div>
 </sc-if>
 </div>
@@ -69,23 +87,33 @@ button{font-family:inherit}
 <div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(28px, 3.4vw, 44px) clamp(20px, 4vw, 40px) 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; text-shadow: 0 2px 6px rgba(0, 20, 60, 0.35)">
 <p style="margin: 0; font-size: 16px; font-weight: 600; color: #D9ECFF">AIGCTrustDetect @ COLING 2027, Shared Task 1</p>
 <h1 style="margin: 0; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Multilingual LLM-Generated Text Detection</h1>
-<p style="margin: 10px 0 0; max-width: 850px; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.5; color: #EAF4FF">Three-way classification of human-written, LLM-generated and LLM-refined text across eight languages.</p>
+<p style="margin: 10px 0 0; max-width: 850px; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.5; color: #EAF4FF">Three-way classification of human-written, LLM-generated and LLM-refined text in a multilingual setting.</p>
 </div>
 </section>
 <main style="max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px)">
 <section id="notice" style="padding-top: clamp(40px, 5vw, 60px)">
 <p style="margin: 0 0 14px; font-size: 15.5px; color: #5A616B"><a href="../shared-tasks">Shared Tasks</a> / Task 1</p>
-<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Latest Notice</h2>
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Latest News</h2>
 <div style="background: #FFFFFF; border-left: 4px solid #0156AA; padding: 18px 20px">
-<p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65">The call for participation is now open, and <a href="https://docs.google.com/forms/d/e/1FAIpQLSdShPVlYQWpoEX8dprhiZihku5k8KYZj4bxviREqb-vY2uwkg/viewform?usp=header">registration is available</a>. Task guidelines and training data will now be released on <s style="color: #7A828E">November 25, 2026</s> <strong>November 30, 2026</strong>.</p>
-<p style="margin: 0; font-size: 16.5px; line-height: 1.65; color: #5A616B">Data, evaluation and submission links will be added to this page as they become available.</p>
+<p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65"><span aria-hidden="true">📦</span> <strong><time datetime="2026-12-01">December 1, 2026</time>:</strong> We have released the <a href="#task">detailed task guidelines</a> and <a href="#downloads">training data</a>!</p>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.65"><span aria-hidden="true">📝</span> <strong><time datetime="2026-11-05">November 5, 2026</time>:</strong> Registration is open! We'd love to have you join us. <a href="#registration">Sign up for Task 1</a>.</p>
 </div>
 </section>
+<nav class="task-contents" aria-label="Task 1 page contents" style="margin-top: 20px">
+<a href="#task">Task Definition</a>
+<a href="#data">Dataset</a>
+<a href="#evaluation">Submission and Evaluation</a>
+<a href="#rules">Competition Rules</a>
+<a href="#timeline">Schedule</a>
+<a href="#papers">System Papers</a>
+<a href="#faq">FAQ</a>
+<a href="#references">References</a>
+</nav>
 <section id="introduction" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Introduction</h2>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 17px; line-height: 1.7">Human-versus-machine detection does not fully capture the different ways LLMs can contribute to writing. In this track, participants will classify each input text as human-written, LLM-generated or LLM-refined. The LLM-refined category is central to the task: systems must distinguish text revised using an LLM from both human-written text and fully LLM-generated text.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">Systems will be evaluated on test data in Arabic, Russian, Chinese, German, French, Spanish, Portuguese and English. Evaluation will emphasize three-way classification performance and robustness, requiring systems to make consistent authorship distinctions across languages with different linguistic properties.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">The rapid development of large language models (LLMs) has given rise to a series of challenges, including the generation of disinformation, the spread of harmful content, and various forms of misuse. Against this backdrop, the efficient discrimination between LLM-generated text and human-written text has become an urgent and critical research issue in the field of natural language processing (NLP). Large language models can generate text from a prompt or revise a human-written draft. A revised draft reflects both human writing and model editing, a distinction that a binary human-versus-machine label does not capture.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">Task 1 distinguishes three writing processes: human-written text (HWT), LLM-generated text (LGT), and human-written text subsequently refined by an LLM (HLT). The distinction between generation and refinement is central to the task. Participants predict one label for each input without seeing the original draft or generation prompt. The label describes how the text was produced, not how fluent it is or how much of it the model changed. This task builds on two earlier evaluations: <a href="https://github.com/NLP2CT/NLPCC-2025-Task1">NLPCC 2025 Task 1</a> evaluated binary detection, and <a href="https://nlp2ct.github.io/NLPCC-2026-Task6-Detection/">NLPCC 2026 Task 6</a> added the LLM-refined category for Chinese text. The COLING 2027 task extends this three-way setting to multilingual text. Cues such as word choice and sentence structure can differ across languages, so performance in one language may not tell us how well a detector separates the three categories in another.</p>
 </div>
 </section>
 <section id="task" style="padding-top: clamp(40px, 5vw, 60px)">
@@ -93,20 +121,73 @@ button{font-family:inherit}
 <div style="overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.55">
 <tbody>
-<tr style="border-top: 1px solid #CECFD1; border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Input</th><td style="padding: 12px 0">A text in one of the eight task languages</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Output</th><td style="padding: 12px 0">One label per input text: human-written, LLM-generated or LLM-refined</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Languages</th><td style="padding: 12px 0">Arabic, Russian, Chinese, German, French, Spanish, Portuguese and English</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Input</th><td style="padding: 12px 0">A single text to classify</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Output</th><td style="padding: 12px 0">One label per input text: <code>0</code> (HWT, human-written text), <code>1</code> (LGT, LLM-generated text), or <code>2</code> (HLT, human-written text subsequently refined by an LLM).</td></tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="data" style="padding-top: clamp(40px, 5vw, 60px)">
-<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Task Guidelines &amp; Data</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">To be released.</p>
+<section id="data" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Dataset</h2>
+<p>The task provides one training set and two separate test sets.</p>
+<div style="overflow-x: auto">
+<table class="task-table" aria-label="Task 1 dataset splits">
+<thead><tr><th scope="col">Split</th><th scope="col">Records</th><th scope="col">Size</th></tr></thead>
+<tbody>
+<tr><th scope="row">Training<br><code>train.json</code></th><td>Each group contains one HWT, one LGT and one HLT text.</td><td>19,200 groups<br>57,600 texts</td></tr>
+<tr><th scope="row">Phase 1<br><code>testp1.json</code><br><small>Not yet released</small></th><td>Not yet announced</td><td>Not yet announced</td></tr>
+<tr><th scope="row">Phase 2<br><code>testp2.json</code><br><small>Not yet released</small></th><td>Not yet announced</td><td>Not yet announced</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Data Format</h3>
+<p>All files are UTF-8 JSON arrays. The examples below are illustrative.</p>
+<p><strong>Training records.</strong> Each record contains only a <code>group_id</code> and three text fields: <code>human_written_text</code>, <code>llm_generated_text</code> and <code>llm_refined_text</code>, corresponding to labels 0, 1 and 2, respectively. Use <code>group_id</code> to keep the three texts together when creating a local validation split.</p>
+<pre class="task-example"><code>[
+  {
+    "group_id": "train-00001",
+    "human_written_text": "HWT placeholder",
+    "llm_generated_text": "LGT placeholder",
+    "llm_refined_text": "HLT placeholder"
+  }
+]</code></pre>
+<p><strong>Test records.</strong> Both test files contain only <code>id</code>, <code>lang</code> and <code>text</code>.</p>
+<pre class="task-example"><code>[
+  {"id": "example-id", "lang": "example-language", "text": "Text to classify."}
+]</code></pre>
+<h3 id="downloads">Data Downloads</h3>
+<p><strong><a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/releases/download/task1-training-v1/train.json">Download train.json</a></strong> (175.4 MiB, uncompressed UTF-8 JSON). The file is hosted on <a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/releases/tag/task1-training-v1">GitHub Releases</a>.</p>
+<p>For competition use, see the <a href="#rules">Competition Rules</a>. For questions about reuse or redistribution outside the competition, contact the <a href="#organizers">Task 1 organizers</a>.</p>
+<p><code>testp1.json</code> and <code>testp2.json</code> have not been released. Check this page for release announcements.</p>
 </section>
-<section id="evaluation" style="padding-top: clamp(40px, 5vw, 60px)">
-<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Evaluation</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">Systems will be evaluated on their classification performance and robustness. The official metrics and submission procedure will be provided in the task guidelines.</p>
+<section id="evaluation" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Submission and Evaluation</h2>
+<p>The proposed evaluation follows the two-phase format of NLPCC 2026 Task 6. In Phase 1, teams receive score feedback for diagnosing their systems. In Phase 2, scores are withheld until submissions close, and only Phase 2 results count toward the final ranking.</p>
+<h3>Scoring</h3>
+<p>The proposed metric is Macro-F1, the arithmetic mean of the three class F1 scores.</p>
+<h3>Prediction Format</h3>
+<p>In the proposed <code>prediction.json</code> format, keep each test record's <code>id</code> unchanged and provide one integer <code>label</code> for every ID. Do not include the input text.</p>
+<pre class="task-example"><code>[
+  {"id": "example-id", "label": 2}
+]</code></pre>
+<h3>Competition Platform</h3>
+<p>Codabench is under consideration; the platform has not yet been confirmed. Submissions will open at a later date, and the platform link will be posted here.</p>
+<p><strong>Submission limits and final leaderboard scoring:</strong> To be released.</p>
+</section>
+<section id="rules" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Competition Rules</h2>
+<p>These proposed rules apply to both evaluation phases. They are subject to confirmation before submissions open.</p>
+<ul>
+<li><strong>Model size and ensembles.</strong> There is no parameter limit for an individual model or for the combined models in an ensemble. Pretrained models are allowed.</li>
+<li><strong>Training data and augmentation.</strong> Use only the official training set and augmentations derived from it as task data. There is no restriction on the choice of augmentation method or model within this boundary. For example, you may use open-source LLMs or proprietary APIs to paraphrase or rewrite official training texts. Do not introduce external data sources.</li>
+<li><strong>Test data are for evaluation only.</strong> Neither phase's test examples, predicted pseudo-labels, nor derivatives of test examples may be used for training, fine-tuning, unsupervised adaptation or data augmentation. Do not look up individual test examples to recover their labels. Phase 1 score feedback does not change these restrictions.</li>
+<li><strong>One text per prediction.</strong> Each prediction takes one test record's text and, optionally, its provided language field, and returns one label. Independent predictions may run in parallel, but do not pass multiple test texts to the detector together as a single input, compare test examples, reconstruct source groups, or adjust predictions using test-set statistics.</li>
+<li><strong>Rule-based methods.</strong> You may use features such as formatting artifacts if you identify them and define the rules using the official training set. At evaluation time, you may apply those fixed rules to each text, but may not discover or tune features or rules on test data. Provide a statistical script that measures how often the features occur in the official training set and allows the organizers to verify the rules. Submissions whose rules cannot be verified on the training set will be disqualified.</li>
+<li><strong>LLM APIs and retrieval.</strong> You may call an LLM API to classify a single input. Do not use web search, retrieval-augmented generation (RAG), or other external information sources at inference time. If you use an LLM API for prediction, retain the requests, responses, model version and settings for possible audit.</li>
+</ul>
+<h3 id="reproducibility">Reproducibility</h3>
+<p>After the final evaluation, top-ranked teams must submit their source code and a technical report so the organizers can reproduce their results. The materials should document the software environment, model versions, data processing and augmentation, training settings, and the steps needed to regenerate the submitted predictions.</p>
+<p>If the organizers cannot reproduce a team's results, those results may be removed from the final leaderboard. Submission instructions and deadlines will be announced separately.</p>
 </section>
 <section id="awards" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Awards</h2>
@@ -118,7 +199,7 @@ button{font-family:inherit}
 <table style="width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5">
 <tbody>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Call for participation and registration opens</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">November 5, 2026</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Task guidelines and training data release</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><s style="color: #7A828E">November 25, 2026</s> <strong>November 30, 2026</strong></td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Task 1 guidelines and training data released</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><time datetime="2026-12-01">December 1, 2026</time></td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Test data release</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 20, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Results submission deadline</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 25, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Leaderboard release and call for system papers</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 30, 2026</td></tr>
@@ -128,7 +209,7 @@ button{font-family:inherit}
 </tbody>
 </table>
 </div>
-<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #5A616B">Dates may be adjusted by the track organizers as needed.</p>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #5A616B">Dates may be adjusted by the task organizers as needed. The dates for individual evaluation phases will be announced separately.</p>
 <p style="margin: 12px 0 0; font-size: 16px; font-weight: 700">All deadlines are 11:59 pm UTC-12h (anywhere on earth).</p>
 </section>
 <section id="registration" style="padding-top: clamp(40px, 5vw, 60px)">
@@ -137,19 +218,43 @@ button{font-family:inherit}
 <p style="margin: 0; font-size: 17px; line-height: 1.7"><strong>Registration:</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdShPVlYQWpoEX8dprhiZihku5k8KYZj4bxviREqb-vY2uwkg/viewform?usp=header">Register via Google Form</a></p>
 <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #5A616B">If Google Forms is inaccessible from mainland China, please use this <a href="https://alidocs.dingtalk.com/notable/share/form/v01X3lE8GK1j1x7gOJb_LMORhxZ_HSFMwJA?source=link">alternative registration form</a>.</p>
 </section>
+<section id="results" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Results</h2>
+<p>To be released.</p>
+</section>
 <section id="papers" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">System Papers</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.7">Participating teams are invited to submit system papers, which will be reviewed and, if accepted, presented in the shared task session at the workshop. System papers should follow the same formatting requirements and page limits as COLING 2027 main conference papers.</p>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7">Submit system papers through the <a href="https://openreview.net/group?id=coling-iccl.org/COLING/2027/Workshop/AIGCTrustDetect">AIGCTrustDetect OpenReview venue</a>, which will open on November 25, 2026.</p>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7">Submit system papers through the <a href="https://openreview.net/group?id=coling-iccl.org/COLING/2027/Workshop/AIGCTrustDetect">AIGCTrustDetect OpenReview venue</a>. System paper submission is separate from prediction submission and the <a href="#reproducibility">reproducibility materials</a> required of top-ranked teams.</p>
 </section>
 <section id="organizers" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Organizers</h2>
 <p style="margin: 0 0 18px; font-size: 17px; line-height: 1.7">This track is organized as part of AIGCTrustDetect @ COLING 2027.</p>
+<ul aria-label="Organizer affiliations" style="display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none">
+<li><a href="https://www.um.edu.mo/" style="display: inline-flex; align-items: center; justify-content: center; width: 196px; min-height: 76px; background: #FFFFFF; border: 1px solid #DDDEE0; border-radius: 8px"><img src="https://nlp2ct.github.io/NLPCC-2026-Task6-Detection/img/um_logo.png" alt="University of Macau" width="387" height="120" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display: block; width: 156px; height: auto"></a></li>
+<li><a href="https://www.alibabagroup.com/" style="display: inline-flex; align-items: center; justify-content: center; width: 196px; min-height: 76px; background: #FFFFFF; border: 1px solid #DDDEE0; border-radius: 8px"><img src="https://www.vectorlogo.zone/logos/alibabagroup/alibabagroup-ar21.svg" alt="Alibaba Group" width="120" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display: block; width: 156px; height: auto; max-height: 62px; object-fit: contain"></a></li>
+</ul>
 <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.7"><strong>Junchao Wu</strong><br>University of Macau<br><a href="mailto:nlp2ct.junchao@gmail.com">nlp2ct.junchao@gmail.com</a></p>
 <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.7"><strong>Zeyu Wu</strong><br>University of Macau</p>
 <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.7"><strong>Longyue Wang</strong><br>Alibaba Group</p>
 <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.7"><strong>Derek F. Wong</strong><br>University of Macau</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.6"><a href="../organizers">Workshop organizing committee</a></p>
+</section>
+<section id="faq" class="task-details task-faq" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">FAQ</h2>
+<details><summary>Where do I register?</summary><p>Use the forms in <a href="#registration">Registration</a>. An alternative form is available if Google Forms is inaccessible.</p></details>
+<details><summary>Where can I download the training data?</summary><p>Use the <a href="#downloads">Data Downloads</a> section above. Download the <code>train.json</code> attachment, which is ready to use without extracting an archive.</p></details>
+<details><summary>Is there a separate validation set?</summary><p>No. For local validation, split the training file by <code>group_id</code>. Both test phases are reserved for evaluation.</p></details>
+<details><summary>How do the two test phases differ?</summary><p>Under the proposed protocol, Phase 1 provides score feedback and Phase 2 determines the final ranking. Both phases use the same prediction format.</p></details>
+<details><summary>Do test files include labels or group IDs?</summary><p>No. The test files provide only <code>id</code>, <code>lang</code> and <code>text</code>. Do not infer labels by grouping test records.</p></details>
+</section>
+<section id="references" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">References</h2>
+<ul>
+<li><strong>Survey.</strong> Wu et al. (2025). <a href="https://aclanthology.org/2025.cl-1.8/">A Survey on LLM-Generated Text Detection: Necessity, Methods, and Future Directions</a>. <cite>Computational Linguistics</cite>, 51(1), 275–338.</li>
+<li><strong>NLPCC 2025 Task 1.</strong> <a href="https://github.com/NLP2CT/NLPCC-2025-Task1">Task homepage</a>. Wu et al. (2025). <a href="https://link.springer.com/chapter/10.1007/978-981-95-3352-7_21">Overview of the NLPCC 2025 Shared Task 1: LLM-Generated Text Detection</a>. NLPCC 2025.</li>
+<li><strong>NLPCC 2026 Task 6.</strong> <a href="https://nlp2ct.github.io/NLPCC-2026-Task6-Detection/">Task homepage</a> and <a href="https://github.com/NLP2CT/NLPCC-2026-Task6-Detection">GitHub repository</a>. Wu et al. (2026). <cite>Overview of NLPCC 2026 Shared Task 6: Ternary Chinese LLM-Generated Text Detection in the Era of Human-Machine Collaboration</cite>. NLPCC 2026.</li>
+</ul>
 </section>
 </main>
 <div aria-hidden="true" style="overflow: hidden; line-height: 0; margin-top: clamp(48px, 6vw, 72px)">
@@ -189,9 +294,9 @@ class Component extends DCLogic {
     const s = this.state;
     const t = (n) => () => this.setState({ menu: this.state.menu === n ? null : n });
     const menuVals = {
-      callsOpen: s.menu === 'calls',
-      callsExpanded: s.menu === 'calls' ? 'true' : 'false',
-      toggleCalls: t('calls'),
+      tasksOpen: s.menu === 'tasks',
+      tasksExpanded: s.menu === 'tasks' ? 'true' : 'false',
+      toggleTasks: t('tasks'),
       closeMenu: () => this.setState({ menu: null })
     };
     return menuVals;

@@ -50,12 +50,15 @@ button{font-family:inherit}
 </div>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 16px">
 <a href="./" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A313C; text-decoration: none; border-bottom: 2px solid #0156AA; font-weight: 700">Home</a>
+<a href="call-for-papers" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A313C; text-decoration: none; border-bottom: 2px solid transparent; font-weight: 400">Call for Papers</a>
 <div style="position: relative">
-<button onClick="{{toggleCalls}}" aria-expanded="{{callsExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #2A313C; font-size: 16px; font-weight: 400; cursor: pointer">Calls<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
-<sc-if value="{{callsOpen}}" hint-placeholder-val="{{false}}">
-<div class="rise" style="position: absolute; top: 100%; left: -12px; z-index: 30; min-width: 210px; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column">
-<a href="call-for-papers" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #2A313C; font-weight: 400; text-decoration: none">Call for Papers</a>
-<a href="shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #2A313C; font-weight: 400; text-decoration: none">Shared Tasks</a>
+<button type="button" onClick="{{toggleTasks}}" aria-expanded="{{tasksExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #2A313C; font-size: 16px; font-weight: 400; cursor: pointer">Shared Tasks<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
+<sc-if value="{{tasksOpen}}" hint-placeholder-val="{{false}}">
+<div class="rise" style="position: absolute; top: 100%; right: 0; z-index: 30; min-width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column; white-space: nowrap">
+<a href="shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Overview</a>
+<a href="shared-tasks/track1" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 1</a>
+<a href="shared-tasks/track2" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 2</a>
+<a href="shared-tasks/track3" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 3</a>
 </div>
 </sc-if>
 </div>
@@ -150,6 +153,7 @@ button{font-family:inherit}
 <div role="region" aria-labelledby="news-heading" tabindex="0" style="max-height: clamp(240px, 40vh, 360px); overflow: auto; scrollbar-gutter: stable">
 <table style="width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5">
 <tbody>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 16px 32px 16px 12px; text-align: left; font-weight: 700; white-space: nowrap; vertical-align: top"><time datetime="2026-12-01">December 1, 2026</time></th><td style="padding: 16px 12px"><span aria-hidden="true">📦</span> We have released the <a href="shared-tasks/track1#task">detailed Task 1 guidelines</a> and <a href="shared-tasks/track1#downloads">training data</a>!</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 16px 32px 16px 12px; text-align: left; font-weight: 700; white-space: nowrap; vertical-align: top">November 28, 2026</th><td style="padding: 16px 12px"><strong>Direct paper submissions are now open</strong> through <a href="https://openreview.net/group?id=coling-iccl.org/COLING/2027/Workshop/AIGCTrustDetect">OpenReview</a>. <a href="call-for-papers">View the call for papers and submission guidelines</a>.</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 16px 32px 16px 12px; text-align: left; font-weight: 700; white-space: nowrap; vertical-align: top">November 26, 2026</th><td style="padding: 16px 12px">The release of Shared Task guidelines and training data has been postponed: <s style="color: #7A828E">November 25, 2026</s> <strong>November 30, 2026</strong>. <a href="shared-tasks#timeline">View the updated Shared Task timeline</a>.</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 16px 32px 16px 12px; text-align: left; font-weight: 700; white-space: nowrap; vertical-align: top">November 18, 2026</th><td style="padding: 16px 12px">Direct submissions will open on <strong>November 25, 2026</strong> through OpenReview. Details on ARR commitments will be announced later. <a href="https://openreview.net/group?id=coling-iccl.org/COLING/2027/Workshop/AIGCTrustDetect">View the OpenReview venue</a>.</td></tr>
@@ -188,7 +192,8 @@ button{font-family:inherit}
 <table style="width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5">
 <tbody>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Call for participation and registration opens</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">November 5, 2026</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Task guidelines and training data release</th><td style="padding: 12px 0; text-align: right; white-space: nowrap"><s style="color: #7A828E">November 25, 2026</s> <strong>November 30, 2026</strong></td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Previously announced target for task guidelines and training data</th><td style="padding: 12px 0; text-align: right; white-space: nowrap"><s style="color: #7A828E">November 25, 2026</s> <strong>November 30, 2026</strong></td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400"><a href="shared-tasks/track1#downloads">Task 1 guidelines and training data released</a></th><td style="padding: 12px 0; text-align: right; white-space: nowrap"><time datetime="2026-12-01">December 1, 2026</time></td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Test data release</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 20, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Results submission deadline</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 25, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Leaderboard release and call for system papers</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 30, 2026</td></tr>
@@ -484,9 +489,9 @@ class Component extends DCLogic {
     const toggleMenu = (name) => () => this.setState({ menu: this.state.menu === name ? null : name });
 
     return {
-      callsOpen: s.menu === 'calls',
-      callsExpanded: s.menu === 'calls' ? 'true' : 'false',
-      toggleCalls: toggleMenu('calls'),
+      tasksOpen: s.menu === 'tasks',
+      tasksExpanded: s.menu === 'tasks' ? 'true' : 'false',
+      toggleTasks: toggleMenu('tasks'),
       closeMenu: () => this.setState({ menu: null }),
 
       mainTab: s.tab === 'main',
