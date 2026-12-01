@@ -22,6 +22,7 @@ body{margin:0;background:#EEEEEE}
 a{color:#D50100}a:hover{color:#8F0000}
 :focus-visible{outline:3px solid #0156AA;outline-offset:3px}
 button{font-family:inherit}
+#data code{font-family:inherit;font-size:.95em;font-weight:400;color:#43566A}
 @keyframes unfold{from{transform:scaleX(.18);opacity:0}to{transform:scaleX(1);opacity:1}}
 .unfold{animation:unfold 700ms cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -48,15 +49,12 @@ button{font-family:inherit}
 </div>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 16px">
 <a href="../" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A313C; text-decoration: none; border-bottom: 2px solid transparent; font-weight: 400">Home</a>
-<a href="../call-for-papers" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A313C; text-decoration: none; border-bottom: 2px solid transparent; font-weight: 400">Call for Papers</a>
 <div style="position: relative">
-<button type="button" onClick="{{toggleTasks}}" aria-expanded="{{tasksExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid #0156AA; background: transparent; color: #2A313C; font-size: 16px; font-weight: 700; cursor: pointer">Shared Tasks<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
-<sc-if value="{{tasksOpen}}" hint-placeholder-val="{{false}}">
-<div class="rise" style="position: absolute; top: 100%; right: 0; z-index: 30; width: clamp(100%, 24vw, 290px); box-sizing: border-box; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column; overflow-wrap: anywhere">
-<a href="../shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Overview and Call for Participation</a>
-<a href="../shared-tasks/track1" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 1</a>
-<a href="../shared-tasks/track2" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #0156AA; font-weight: 700; text-decoration: none">Task 2</a>
-<a href="../shared-tasks/track3" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 3</a>
+<button onClick="{{toggleCalls}}" aria-expanded="{{callsExpanded}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid #0156AA; background: transparent; color: #2A313C; font-size: 16px; font-weight: 700; cursor: pointer">Calls<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0 L10 0 L5 6 Z" fill="#2A313C"></path></svg></button>
+<sc-if value="{{callsOpen}}" hint-placeholder-val="{{false}}">
+<div class="rise" style="position: absolute; top: 100%; left: -12px; z-index: 30; min-width: 210px; background: #FFFFFF; border: 1px solid #CECFD1; border-radius: 6px; box-shadow: 0 12px 28px -12px rgba(42, 49, 60, 0.35); padding: 6px 0; display: flex; flex-direction: column">
+<a href="../call-for-papers" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #2A313C; font-weight: 400; text-decoration: none">Call for Papers</a>
+<a href="../shared-tasks" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #0156AA; font-weight: 700; text-decoration: none">Shared Tasks</a>
 </div>
 </sc-if>
 </div>
@@ -78,35 +76,64 @@ button{font-family:inherit}
 <main style="max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px)">
 <section id="notice" style="padding-top: clamp(40px, 5vw, 60px)">
 <p style="margin: 0 0 14px; font-size: 15.5px; color: #5A616B"><a href="../shared-tasks">Shared Tasks</a> / Task 2</p>
-<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Latest Notice</h2>
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">News</h2>
 <div style="background: #FFFFFF; border-left: 4px solid #0156AA; padding: 18px 20px">
-<p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65">The call for participation is now open, and <a href="https://docs.google.com/forms/d/e/1FAIpQLSdShPVlYQWpoEX8dprhiZihku5k8KYZj4bxviREqb-vY2uwkg/viewform?usp=header">registration is available</a>. Task guidelines and training data will now be released on <s style="color: #7A828E">November 25, 2026</s> <strong>November 30, 2026</strong>.</p>
-<p style="margin: 0; font-size: 16.5px; line-height: 1.65; color: #5A616B">Data, evaluation and submission links will be added to this page as they become available.</p>
+<p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65"><time datetime="2026-12-01">December 1, 2026</time> — We have released the <a href="#task">detailed task guidelines</a> and <a href="#data">training data</a>!</p>
+<p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65">The call for participation is now open, and <a href="https://docs.google.com/forms/d/e/1FAIpQLSdShPVlYQWpoEX8dprhiZihku5k8KYZj4bxviREqb-vY2uwkg/viewform?usp=header">registration is available</a>.</p>
 </div>
 </section>
 <section id="introduction" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Introduction</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">Participants will detect LLM-generated text in classical and archaic languages. The task evaluates how well detection methods handle linguistic conventions and resource conditions that differ substantially from those of modern languages.</p>
+<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.7">Large language models (LLMs) can imitate the vocabulary, syntax and style of classical texts. If scholars cite a generated passage as historical evidence without verifying its source, they may draw conclusions from a text that never existed in the period under study. In teaching and creative writing, readers may mistake an unlabelled passage for the work of an ancient or contemporary author. Submitting generated texts as original work also undermines fairness in literary competitions and proficiency examinations.</p>
+<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.7">Most research on detecting LLM-generated text focuses on modern languages. Detectors trained on modern corpora often struggle with the vocabulary, syntax and literary conventions of classical texts. This shared task addresses that gap by inviting participants to build detectors that distinguish LLM-generated classical texts from those written by humans.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">The organizers will evaluate each submitted detector under conditions that reflect real-world use, with particular emphasis on out-of-distribution data. The evaluation will assess how reliably detectors perform when the texts they encounter differ from those used in training. Participants must develop their detectors using only the training data provided. Participants must not use external data sources or generate new samples using external knowledge under any circumstances. To ensure a fair comparison and allow results to be traced and reproduced, teams must submit all training data and related scripts for review.</p>
 </section>
 <section id="task" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Task Definition</h2>
 <div style="overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.55">
 <tbody>
-<tr style="border-top: 1px solid #CECFD1; border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Input</th><td style="padding: 12px 0">A text in Latin, Ancient Greek, Old Arabic, Sanskrit or Classical Chinese</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Output</th><td style="padding: 12px 0">A label assigned according to the task label set. The final label definitions and output format will be specified in the task guidelines.</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Languages</th><td style="padding: 12px 0">Latin, Ancient Greek, Old Arabic, Sanskrit and Classical Chinese</td></tr>
+<tr style="border-top: 1px solid #CECFD1; border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Input</th><td style="padding: 12px 0">A single passage of classical text.</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Output</th><td style="padding: 12px 0">One label per text: <strong>0</strong> (human-written) or <strong>1</strong> (LLM-generated).</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Languages</th><td style="padding: 12px 0">Latin, Ancient Greek, Old Arabic and Classical Chinese</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="data" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Task Guidelines &amp; Data</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">To be released.</p>
+<h3 style="margin: 0 0 12px; font-size: 21px">Training Set</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">The training set covers four classical languages: Latin, Ancient Greek, Old Arabic and Classical Chinese. It contains 20,000 text pairs based on 4,000 human-written passages. Each passage is paired with five generated texts, one from each model: DeepSeek-V4-Pro, Qwen3-Max, Gemini-3-Flash-Preview, GPT-5.1 and Claude Sonnet 4. Each pair has a unique <code>id</code>. The <code>HWT</code> and <code>LGT</code> fields contain the human-written passage and the LLM-generated text, respectively; <code>language</code> identifies the classical language, and <code>model</code> identifies the LLM that generated the text.</p>
+<figure style="margin: 16px 0 0">
+<figcaption style="margin-bottom: 8px; color: #43566A">Example JSON record (Classical Chinese)</figcaption>
+<pre style="margin: 0; padding: 14px 18px; background: #fff; border: 1px solid #CECFD1; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6">{
+  "id": "gemini-chinese-10000",
+  "HWT": "话说庞煖欲乘败燕之威， 合纵 列国，为并力图秦之计。…",
+  "LGT": "夫战国末造，强秦席卷八荒，诸侯皆有累卵之危。…",
+  "split": "train",
+  "model": "gemini-3-flash-preview",
+  "language": "Classical Chinese"
+}</pre>
+</figure>
+<h3 style="margin: 24px 0 12px; font-size: 21px">Data Download</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">The training data is available in the <a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/blob/main/shared-tasks/2_train.json">training set</a>.</p>
+<h3 style="margin: 24px 0 12px; font-size: 21px">Data Restrictions</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">Participants may process and augment the provided training data to develop their detection systems. They must not introduce external datasets.</p>
+</section>
+<section id="competition-rules" style="padding-top: clamp(40px, 5vw, 60px)">
+<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Competition Rules</h2>
+<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.7">Teams that violate any of the following rules will have their scores invalidated.</p>
+<ol style="margin: 0; padding-left: 24px; font-size: 17px; line-height: 1.7">
+<li style="margin-bottom: 12px"><strong>No development on test data.</strong> The competition has a single evaluation round with one official test set. Teams must not use any samples from this test set to develop or optimize their detectors. This includes pseudo-labelling and unsupervised learning on test samples. Teams may use only the official training set and may augment it only with data derived from that set.</li>
+<li style="margin-bottom: 12px"><strong>Predict one text at a time.</strong> For each prediction, the detector must accept a single text and return one label. It must work on that text alone, as it would in real-world use. Batch processing of the entire test set is not permitted.</li>
+<li style="margin-bottom: 12px"><strong>Derive rule-based features from training data only.</strong> Teams must not use the test set to discover features for their rules. Teams using rule-based methods must provide statistical scripts demonstrating that the features are observable in the official training set. If the features cannot be verified on that set, the team's score will be invalidated.</li>
+<li style="margin-bottom: 12px"><strong>No external data or online retrieval.</strong> Teams must not use retrieval-augmented generation (RAG), web searches or any other external data source. They may call a large language model API to classify the input text directly, provided no external information is introduced.</li>
+<li><strong>Retain complete API logs.</strong> Teams that use an LLM API for detection must retain every prompt and response for possible audit.</li>
+</ol>
 </section>
 <section id="evaluation" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Evaluation</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">Systems will be evaluated on their ability to detect LLM-generated text under the linguistic conventions and resource conditions of classical and archaic languages. The official metrics and submission procedure will be provided in the task guidelines.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">The official evaluation metric is the <strong>macro-averaged F1-score (macro-F1)</strong>: the unweighted mean of the F1-scores for the human-written and model-generated classes.</p>
 </section>
 <section id="awards" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Awards</h2>
@@ -189,9 +216,9 @@ class Component extends DCLogic {
     const s = this.state;
     const t = (n) => () => this.setState({ menu: this.state.menu === n ? null : n });
     const menuVals = {
-      tasksOpen: s.menu === 'tasks',
-      tasksExpanded: s.menu === 'tasks' ? 'true' : 'false',
-      toggleTasks: t('tasks'),
+      callsOpen: s.menu === 'calls',
+      callsExpanded: s.menu === 'calls' ? 'true' : 'false',
+      toggleCalls: t('calls'),
       closeMenu: () => this.setState({ menu: null })
     };
     return menuVals;
