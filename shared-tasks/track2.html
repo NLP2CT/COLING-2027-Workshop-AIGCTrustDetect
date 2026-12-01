@@ -103,20 +103,21 @@ button{font-family:inherit}
 <section id="data" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Task Guidelines &amp; Data</h2>
 <h3 style="margin: 0 0 12px; font-size: 21px">Training Set</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">The training set covers four classical languages: Latin, Ancient Greek, Old Arabic and Classical Chinese. It contains 20,000 text pairs based on 4,000 human-written passages. Each passage is paired with five generated texts, one from each model: DeepSeek-V4-Pro, Qwen3-Max, Gemini-3-Flash-Preview, GPT-5.1 and Claude Sonnet 4. Each pair has a unique <code>id</code>. The <code>HWT</code> and <code>LGT</code> fields contain the human-written passage and the LLM-generated text, respectively; <code>language</code> identifies the classical language, and <code>model</code> identifies the LLM that generated the text.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">The training set covers four classical languages: Latin, Ancient Greek, Old Arabic and Classical Chinese. It contains 20,000 text pairs based on 4,000 human-written passages. Five LLMs each generated one text for every human-written passage. Each pair has a unique <code>id</code>. The <code>HWT</code> and <code>LGT</code> fields contain the human-written passage and the LLM-generated text, respectively; <code>language</code> identifies the classical language.</p>
 <figure style="margin: 16px 0 0">
 <figcaption style="margin-bottom: 8px; color: #43566A">Example JSON record (Classical Chinese)</figcaption>
 <pre style="margin: 0; padding: 14px 18px; background: #fff; border: 1px solid #CECFD1; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6">{
-  "id": "gemini-chinese-10000",
+  "id": "10000",
   "HWT": "话说庞煖欲乘败燕之威， 合纵 列国，为并力图秦之计。…",
   "LGT": "夫战国末造，强秦席卷八荒，诸侯皆有累卵之危。…",
   "split": "train",
-  "model": "gemini-3-flash-preview",
   "language": "Classical Chinese"
 }</pre>
 </figure>
 <h3 style="margin: 24px 0 12px; font-size: 21px">Data Download</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">The training data is available in the <a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/blob/main/shared-tasks/2_train.json">training set</a>.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">The training data is available in the <a href="./2_train.json" download="2_train.json">training set</a>.</p>
+<h3 style="margin: 24px 0 12px; font-size: 21px">Data Use</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">This dataset may be used only for participation in Shared Task 2. For any other use, email <a href="mailto:nlp2ct.zeyu@gmail.com">Zeyu Wu</a> and obtain written permission before using the data.</p>
 <h3 style="margin: 24px 0 12px; font-size: 21px">Data Restrictions</h3>
 <p style="margin: 0; font-size: 17px; line-height: 1.7">Participants may process and augment the provided training data to develop their detection systems. They must not introduce external datasets.</p>
 </section>
