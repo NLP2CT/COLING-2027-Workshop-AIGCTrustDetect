@@ -79,7 +79,7 @@ Shared Task Track:
 
 - Call for participation and registration: 5 November 2026
 - Previously announced target for task guidelines and training data: 30 November 2026 (rescheduled from 25 November 2026)
-- Task 1 guidelines and training data released: 1 December 2026. See the Shared Tasks page [2] for the download.
+- Task 1 and Task 2 guidelines and training data released: 1 December 2026. See the Shared Tasks page [2] for the downloads.
 - Task 1 evaluation: See the Task 1 schedule linked from the Shared Tasks page [2].
 - Test data release (Tasks 2 and 3): 20 December 2026
 - Results submission deadline: 25 December 2026
