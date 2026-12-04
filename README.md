@@ -26,8 +26,8 @@ Shared task track:
 | Event | Date |
 |---|---|
 | Call for participation and registration opens | November 5, 2026 |
-| Previously announced target for task guidelines and training data | ~~November 25, 2026~~ **November 30, 2026** |
 | [Task 1](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1#downloads) and [Task 2](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track2#data) guidelines and training data released | December 1, 2026 |
+| [Task 3](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track3#data) guidelines and training data release | No later than December 6, 2026 |
 | Task 1 evaluation | [See Task 1 schedule](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1#timeline) |
 | Test data release (Tasks 2 and 3) | December 20, 2026 |
 | Results submission deadline | December 25, 2026 |
