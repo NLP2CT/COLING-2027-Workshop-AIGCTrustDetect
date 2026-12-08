@@ -18,12 +18,14 @@ Main track:
 |---|---|
 | First call for papers | November 5, 2026 |
 | Direct submission opens | November 25, 2026 |
-| Second call for papers | December 5, 2026 |
+| Second call for papers | December 8, 2026 |
 | Direct paper submission deadline | January 10, 2027 |
 | ARR commitment deadline | To be released |
 | Notification of acceptance | February 10, 2027 |
 
 Shared task track:
+
+The call for participation is open for Task 1 (Multilingual LLM-Generated Text Detection) and Task 2 (Multilingual LLM-Generated Archaic Text Detection). Guidelines and training data are available for both. We encourage participants to register before the test data for their chosen task are released. Registration remains open throughout the evaluation period and closes after the results submission deadline on December 25, 2026. See the [call for participation and registration options](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks#shared-task-call).
 
 | Event | Date |
 |---|---|
