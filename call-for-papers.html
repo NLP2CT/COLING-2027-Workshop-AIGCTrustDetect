@@ -56,7 +56,6 @@ button{font-family:inherit}
 <a href="shared-tasks" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Overview and Call for Participation</a>
 <a href="shared-tasks/track1" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 1</a>
 <a href="shared-tasks/track2" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 2</a>
-<a href="shared-tasks/track3" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 3</a>
 </div>
 </sc-if>
 </div>
@@ -186,9 +185,8 @@ button{font-family:inherit}
 <tbody>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Call for participation and registration opens</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">November 5, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400"><a href="shared-tasks/track1#downloads">Task 1</a> and <a href="shared-tasks/track2#data">Task 2</a> guidelines and training data released</th><td style="padding: 12px 0; text-align: right; white-space: nowrap"><time datetime="2026-12-01">December 1, 2026</time></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400"><a href="shared-tasks/track3#data">Task 3</a> guidelines and training data release</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">No later than <strong><time datetime="2026-12-06">December 6, 2026</time></strong></td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Task 1 evaluation</th><td style="padding: 12px 0; text-align: right"><a href="shared-tasks/track1#timeline">See Task 1 schedule</a></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Test data release (Tasks 2 and 3)</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 20, 2026</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Test data release (Task 2)</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 20, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Results submission deadline</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 25, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">Leaderboard release and call for system papers</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">December 30, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 16px 12px 0; text-align: left; font-weight: 400">System paper submission</th><td style="padding: 12px 0; text-align: right; white-space: nowrap">January 10, 2027</td></tr>
@@ -288,7 +286,7 @@ class Component extends DCLogic {
       { id: 'complex', name: 'Detection in complex generation scenarios' },
       { id: 'explain', name: 'Reliable and explainable detection' }
     ];
-    const TRACKS = { cross: [1, 2], complex: [1], fact: [3] };
+    const TRACKS = { cross: [1, 2], complex: [1] };
     const TINTS = ['#F4F8FC', '#EAF2FA', '#DDEBF8', '#CFE2F5', '#C2D9F0', '#B5D1EC'];
     const picked = new Set(s.picks);
     const hit = new Set();
@@ -328,9 +326,8 @@ class Component extends DCLogic {
     }
     const nums = Array.from(new Set([].concat(...Array.from(hit).map((h) => TRACKS[h] || [])))).sort();
     let trackLine = '';
-    if (nums.length === 1) trackLine = 'Track ' + nums[0];
-    else if (nums.length === 2) trackLine = 'Tracks ' + nums[0] + ' and ' + nums[1];
-    else if (nums.length === 3) trackLine = 'Tracks 1, 2 and 3';
+    if (nums.length === 1) trackLine = 'Task ' + nums[0];
+    else if (nums.length === 2) trackLine = 'Tasks ' + nums[0] + ' and ' + nums[1];
 
     return Object.assign({}, menuVals, tabVals, {
       chips: chips,

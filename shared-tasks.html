@@ -56,7 +56,6 @@ button{font-family:inherit}
 <a href="shared-tasks" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #0156AA; font-weight: 700; text-decoration: none">Overview and Call for Participation</a>
 <a href="shared-tasks/track1" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 1</a>
 <a href="shared-tasks/track2" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 2</a>
-<a href="shared-tasks/track3" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #2A313C; text-decoration: none">Task 3</a>
 </div>
 </sc-if>
 </div>
@@ -78,10 +77,15 @@ button{font-family:inherit}
 <section id="overview" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Overview and Call for Participation</h2>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 17px; line-height: 1.7">AIGCTrustDetect hosts a three-track shared task benchmark on trustworthy AIGC detection and governance. The tracks move beyond binary labels toward fine-grained, cross-lingual and content-level evaluation.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">AIGCTrustDetect hosts two shared tasks on multilingual LLM-generated text detection in modern and classical languages, including fine-grained authorship classification.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.7">The organizing team previously ran the shared tasks on LLM-generated text detection at NLPCC 2025 (Task 1) and NLPCC 2026 (Task 6), which together attracted more than 120 participating teams and resulted in six accepted system description papers, as well as the NLPCC 2026 shared task on the reliability of AI-assisted scientific reports (Task 10).</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A616B">Want a feel for each track first? The <a href="./" style="font-weight: 600">Home page</a> has one interactive example per track.</p>
 </div>
+</section>
+<section id="task3-cancellation" aria-labelledby="task3-cancellation-heading" style="margin-top: 28px; padding: 20px 24px; background: #FFFFFF; border-left: 4px solid #B42318">
+<h2 id="task3-cancellation-heading" style="margin: 0 0 12px; font-size: 22px; color: #B42318">Task 3 cancellation notice</h2>
+<p style="margin: 0 0 12px; font-size: 16.5px; line-height: 1.7">During internal testing, we found that the Task 3 evaluation could be easily gamed by the latest generation of powerful AI agents. We have therefore cancelled Task 3 for the time being. We are urgently exploring a new approach. If the task can be restarted, we will notify all registered participants immediately.</p>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.7">Task 1 and Task 2 remain available. Registration is currently open for these two tasks only. Thank you for your understanding.</p>
 </section>
 <section id="track1" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700"><span style="color: #0156AA">Task 1.</span> Multilingual LLM-Generated Text Detection</h2>
@@ -115,25 +119,9 @@ button{font-family:inherit}
 </table>
 </div>
 </section>
-<section id="track3" style="padding-top: clamp(40px, 5vw, 60px)">
-<h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700"><span style="color: #0156AA">Task 3.</span> Reliability of AI-Assisted Scientific Reporting</h2>
-<p style="margin: 0 0 18px; font-size: 17px; line-height: 1.7">Participants will assess whether AI-generated scientific statements faithfully reflect the experimental results or cited sources they summarize. The task covers claim-level faithfulness to experimental results and citation-level faithfulness to external evidence, including the identification of relevant supporting evidence.</p>
-<div style="overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.55">
-<tbody>
-<tr style="border-top: 1px solid #CECFD1; border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Task</th><td style="padding: 12px 0">Claim-level and citation-level faithfulness assessment for AI-assisted scientific reporting</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Languages</th><td style="padding: 12px 0">English</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Data</th><td style="padding: 12px 0"><a href="shared-tasks/track3#data">Guidelines and training data</a> to be released no later than December 6, 2026.</td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Shared task homepage</th><td style="padding: 12px 0"><a href="shared-tasks/track3">Task 3 homepage</a></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Organizer</th><td style="padding: 12px 0; overflow-wrap: anywhere">Runzhe Zhan (Nanyang Technological University), <a href="mailto:nlp2ct.runzhe@gmail.com">nlp2ct.runzhe@gmail.com</a></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 12px 20px 12px 0; text-align: left; font-weight: 600; vertical-align: top; width: 170px">Registration</th><td style="padding: 12px 0"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdShPVlYQWpoEX8dprhiZihku5k8KYZj4bxviREqb-vY2uwkg/viewform?usp=header">Register via Google Form</a><br>If Google Forms is inaccessible from mainland China, use this <a href="https://alidocs.dingtalk.com/notable/share/form/v01X3lE8GK1j1x7gOJb_LMORhxZ_HSFMwJA?source=link">alternative form</a>.</td></tr>
-</tbody>
-</table>
-</div>
-</section>
 <section id="awards" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Shared Task Awards</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.7">We plan to present <strong>First Place Awards</strong> to the top-ranked teams in each of the three shared tasks. Depending on the number of participating teams in each task, <strong>Second Place</strong> and <strong>Third Place Awards</strong> may also be presented. Detailed award arrangements will be announced later.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7">We plan to present <strong>First Place Awards</strong> to the top-ranked teams in each of the two shared tasks. Depending on the number of participating teams in each task, <strong>Second Place</strong> and <strong>Third Place Awards</strong> may also be presented. Detailed award arrangements will be announced later.</p>
 </section>
 <section id="timeline" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Shared Task Timeline</h2>
@@ -142,9 +130,8 @@ button{font-family:inherit}
 <tbody>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Call for participation and registration opens</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">November 5, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400"><a href="shared-tasks/track1#downloads">Task 1</a> and <a href="shared-tasks/track2#data">Task 2</a> guidelines and training data released</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><time datetime="2026-12-01">December 1, 2026</time></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400"><a href="shared-tasks/track3#data">Task 3</a> guidelines and training data release</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">No later than <strong><time datetime="2026-12-06">December 6, 2026</time></strong></td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Task 1 evaluation</th><td style="padding: 14px 12px; font-weight: 400"><a href="shared-tasks/track1#timeline">See Task 1 schedule</a></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Test data release (Tasks 2 and 3)</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 20, 2026</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Test data release (Task 2)</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 20, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Results submission deadline</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 25, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Leaderboard release and call for system papers</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 30, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">System paper submission</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">January 10, 2027</td></tr>

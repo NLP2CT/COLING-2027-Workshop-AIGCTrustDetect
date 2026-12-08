@@ -35,11 +35,11 @@ See the full CFP [1] for detailed topic descriptions.
 SHARED TASKS
 --------------------------------------------------------------------------------
 
-The workshop hosts three shared tasks, and registration is now open:
+The workshop hosts two shared tasks, and registration is now open for Task 1 and Task 2:
 
 - Task 1: Multilingual LLM-Generated Text Detection.
 - Task 2: Multilingual LLM-Generated Archaic Text Detection in five classical and ancient languages.
-- Task 3: Reliability of AI-Assisted Scientific Reporting in English.
+Task 3 cancellation notice: During internal testing, we found that the Task 3 evaluation could be easily gamed by the latest generation of powerful AI agents. We have therefore cancelled Task 3 for the time being. We are urgently exploring a new approach. If the task can be restarted, we will notify all registered participants immediately.
 
 Task details:
 https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks [2]
@@ -79,9 +79,8 @@ Shared Task Track:
 
 - Call for participation and registration: 5 November 2026
 - Task 1 and Task 2 guidelines and training data released: 1 December 2026. See the Shared Tasks page [2] for the downloads.
-- Task 3 guidelines and training data release: no later than 6 December 2026.
 - Task 1 evaluation: See the Task 1 schedule linked from the Shared Tasks page [2].
-- Test data release (Tasks 2 and 3): 20 December 2026
+- Test data release (Task 2): 20 December 2026
 - Results submission deadline: 25 December 2026
 - Leaderboard release and call for system papers: 30 December 2026
 - System paper submission: 10 January 2027

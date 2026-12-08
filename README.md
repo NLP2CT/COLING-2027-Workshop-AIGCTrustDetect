@@ -6,7 +6,9 @@ Live site: <https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/>
 
 ## About
 
-The workshop gathers research on AIGC detection and its role in trustworthy governance: fine-grained labels instead of binary verdicts, robustness across languages, and content-level checks of AI-assisted writing. Alongside the paper track, AIGCTrustDetect hosts a three-track shared task benchmark. The organizing team previously ran the shared tasks on LLM-generated text detection at NLPCC 2025 and NLPCC 2026, which together attracted more than 120 participating teams.
+The workshop gathers research on AIGC detection and its role in trustworthy governance: fine-grained labels instead of binary verdicts, robustness across languages, and content-level checks of AI-assisted writing. Alongside the paper track, AIGCTrustDetect hosts two shared tasks. The organizing team previously ran the shared tasks on LLM-generated text detection at NLPCC 2025 and NLPCC 2026, which together attracted more than 120 participating teams.
+
+Task 3 is cancelled for the time being. During internal testing, we found that its evaluation could be easily gamed by the latest generation of powerful AI agents. We are urgently exploring a new approach. If the task can be restarted, we will notify all registered participants immediately. See the [cancellation notice](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks#task3-cancellation).
 
 ## Key dates
 
@@ -27,9 +29,8 @@ Shared task track:
 |---|---|
 | Call for participation and registration opens | November 5, 2026 |
 | [Task 1](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1#downloads) and [Task 2](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track2#data) guidelines and training data released | December 1, 2026 |
-| [Task 3](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track3#data) guidelines and training data release | No later than December 6, 2026 |
 | Task 1 evaluation | [See Task 1 schedule](https://nlp2ct.github.io/COLING-2027-Workshop-AIGCTrustDetect/shared-tasks/track1#timeline) |
-| Test data release (Tasks 2 and 3) | December 20, 2026 |
+| Test data release (Task 2) | December 20, 2026 |
 | Results submission deadline | December 25, 2026 |
 | Leaderboard release and call for system papers | December 30, 2026 |
 | System paper submission | January 10, 2027 |
@@ -46,7 +47,7 @@ All deadlines are 11:59 pm UTC-12h (anywhere on earth). The [live site](https://
 | Shared Tasks | `shared-tasks.html` |
 | Shared Task 1 | `shared-tasks/track1.html` |
 | Shared Task 2 | `shared-tasks/track2.html` |
-| Shared Task 3 | `shared-tasks/track3.html` |
+| Task 3 cancellation notice (retained URL) | `shared-tasks/track3.html` |
 | Committee (organizers and program committee) | `organizers.html` |
 | Invited Speakers | `speakers.html` |
 | Program | `program.html` |
@@ -60,7 +61,7 @@ Supporting files live in `assets/` (images and `assets/js/runtime.js`).
 - Page content lives inside `<template id="page-template">` in each file. Edit the text there.
 - Placeholders still to fill are marked `[TBD]` or `[link TBD]`.
 - The header and footer are repeated in every file, so a change to the navigation or the footer must be made in all eleven pages.
-- Dates appear in `index.html`, `call-for-papers.html`, `shared-tasks.html`, the three files under `shared-tasks/` and this README; keep them in sync.
+- Dates appear in `index.html`, `call-for-papers.html`, `shared-tasks.html`, the two active task pages under `shared-tasks/`, `acl-portal-cfp.md` and this README; keep them in sync.
 - Interactive parts (the token-level demo, the research-direction stack, the home-page examples and the paper-fit finder) are driven by the `<script>` block at the bottom of each page plus `assets/js/runtime.js`.
 
 ## Preview locally
