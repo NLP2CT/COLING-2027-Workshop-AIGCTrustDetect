@@ -119,11 +119,11 @@ button{font-family:inherit}
 <h2 id="task-progress-heading">Task Progress</h2>
 <a href="#timeline">Full schedule</a>
 </div>
-<p class="task-progress-next">Tentative Phase 1 start: <time datetime="{{phase1Start}}">{{phase1StartLabel}}</time> · <strong>{{phase1Countdown}}</strong></p>
+<p class="task-progress-next"><strong>Phase 1 test data are available.</strong> <a href="#downloads">Download the test set</a> or <a href="#competition-platform">review the submission instructions</a>.</p>
 <ol class="task-progress-steps" role="list">
 <li class="is-reached"><span class="task-progress-dot" aria-hidden="true">1</span><a class="task-progress-title" href="#registration">Registration</a><span class="task-progress-meta">Open since <time datetime="2026-11-05">Nov 5</time></span></li>
-<li aria-current="step"><span class="task-progress-dot" aria-hidden="true">2</span><a class="task-progress-title" href="#notice">Guidelines &amp; Training Data</a><span class="task-progress-meta"><span class="task-progress-current">Current</span> Released <time datetime="2026-12-01">Dec 1</time></span></li>
-<li><span class="task-progress-dot" aria-hidden="true">3</span><span class="task-progress-title">Phase 1 Evaluation</span><span class="task-progress-meta"><time datetime="{{phase1Start}}">{{phase1StartLabel}}</time> to <time datetime="{{phase2Start}}">{{phase2StartLabel}}</time> (tentative)</span></li>
+<li class="is-reached"><span class="task-progress-dot" aria-hidden="true">2</span><a class="task-progress-title" href="#notice">Guidelines &amp; Training Data</a><span class="task-progress-meta">Released <time datetime="2026-12-01">Dec 1</time></span></li>
+<li aria-current="step"><span class="task-progress-dot" aria-hidden="true">3</span><a class="task-progress-title" href="#evaluation">Phase 1 Evaluation</a><span class="task-progress-meta"><span class="task-progress-current">Current</span> <a href="https://www.codabench.org/competitions/18996/#/phases-tab">Evaluation window</a></span></li>
 <li><span class="task-progress-dot" aria-hidden="true">4</span><span class="task-progress-title">Phase 2 Evaluation</span><span class="task-progress-meta"><time datetime="{{phase2Start}}">{{phase2StartLabel}}</time> to <time datetime="{{phase2End}}">{{phase2EndLabel}}</time> (tentative)</span></li>
 <li><span class="task-progress-dot" aria-hidden="true">5</span><span class="task-progress-title">Leaderboard</span><span class="task-progress-meta"><time datetime="2026-12-30">Dec 30</time> (tentative)</span></li>
 <li><span class="task-progress-dot" aria-hidden="true">6</span><span class="task-progress-title">System Paper Deadline</span><span class="task-progress-meta"><time datetime="2027-01-10">Jan 10</time> (tentative)</span></li>
@@ -132,6 +132,7 @@ button{font-family:inherit}
 <section id="notice" style="padding-top: clamp(26px, 4vw, 44px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Latest News</h2>
 <div style="background: #FFFFFF; border-left: 4px solid #0156AA; padding: 18px 20px">
+<p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65"><span aria-hidden="true">📦</span> <strong><time datetime="2026-12-19">December 19, 2026</time>:</strong> We have released the <a href="#downloads">Phase 1 test set</a>. Submissions are open on <a href="#competition-platform">Codabench</a>.</p>
 <p style="margin: 0 0 10px; font-size: 16.5px; line-height: 1.65"><span aria-hidden="true">📦</span> <strong><time datetime="2026-12-01">December 1, 2026</time>:</strong> We have released the <a href="#task">detailed task guidelines</a> and <a href="#downloads">training data</a>!</p>
 <p style="margin: 0; font-size: 16.5px; line-height: 1.65"><span aria-hidden="true">📝</span> <strong><time datetime="2026-11-05">November 5, 2026</time>:</strong> Registration is open! We'd love to have you join us. <a href="#registration">Sign up for Task 1</a>.</p>
 </div>
@@ -173,7 +174,7 @@ button{font-family:inherit}
 <thead><tr><th scope="col">Split</th><th scope="col">Records</th><th scope="col">Size</th></tr></thead>
 <tbody>
 <tr><th scope="row">Training<br><code>train.json</code></th><td>Each group contains one HWT, one LGT and one HLT text.</td><td>19,200 groups<br>57,600 texts</td></tr>
-<tr><th scope="row">Phase 1<br><code>testp1.json</code><br><small>Not yet released</small></th><td>Not yet announced</td><td>Not yet announced</td></tr>
+<tr><th scope="row">Phase 1<br><code>testp1.json</code></th><td>Each record contains one test text and its ID.</td><td>3,000 texts</td></tr>
 <tr><th scope="row">Phase 2<br><code>testp2.json</code><br><small>Not yet released</small></th><td>Not yet announced</td><td>Not yet announced</td></tr>
 </tbody>
 </table>
@@ -189,37 +190,39 @@ button{font-family:inherit}
     "llm_refined_text": "HLT placeholder"
   }
 ]</code></pre>
-<p><strong>Test records.</strong> Both test files contain only <code>id</code>, <code>lang</code> and <code>text</code>.</p>
+<p><strong>Test records.</strong> Both test files contain only <code>id</code> and <code>text</code>.</p>
 <pre class="task-example"><code>[
-  {"id": "example-id", "lang": "example-language", "text": "Text to classify."}
+  {"id": "example-id", "text": "Text to classify."}
 ]</code></pre>
 <h3 id="downloads">Data Downloads</h3>
 <p><strong><a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/releases/download/task1-training-v1/train.json">Download train.json</a></strong> (175.4 MiB, uncompressed UTF-8 JSON). The file is hosted on <a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/releases/tag/task1-training-v1">GitHub Releases</a>.</p>
+<p><strong><a href="https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/releases/download/task1-phase1-v1/testp1.json">Download testp1.json</a></strong> (Phase 1, 15.0 MiB, uncompressed UTF-8 JSON). Download the file directly from GitHub. No extraction is required.</p>
 <p>For competition use, see the <a href="#rules">Competition Rules</a>. For questions about reuse or redistribution outside the competition, contact the <a href="#organizers">Task 1 organizers</a>.</p>
-<p><code>testp1.json</code> and <code>testp2.json</code> have not been released. Check this page for release announcements.</p>
+<p>The Phase 2 test file, <code>testp2.json</code>, will be released separately.</p>
 </section>
 <section id="evaluation" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Submission and Evaluation</h2>
-<p>The proposed evaluation follows the two-phase format of NLPCC 2026 Task 6. In Phase 1, teams receive score feedback for diagnosing their systems. In Phase 2, scores are withheld until submissions close, and only Phase 2 results count toward the final ranking.</p>
+<p>The evaluation follows the two-phase format of NLPCC 2026 Task 6. Phase 1 provides score feedback for system development and does not count toward the final ranking. In Phase 2, scores are withheld until submissions close, and only Phase 2 results count toward the final ranking.</p>
 <h3>Scoring</h3>
-<p>The proposed metric is Macro-F1, the arithmetic mean of the three class F1 scores.</p>
+<p>The primary metric is Macro-F1, the arithmetic mean of the three class F1 scores.</p>
 <h3>Prediction Format</h3>
-<p>In the proposed <code>prediction.json</code> format, keep each test record's <code>id</code> unchanged and provide one integer <code>label</code> for every ID. Do not include the input text.</p>
+<p>Upload a ZIP archive containing only <code>prediction.json</code> at its root. Include one prediction for every test record, with the original <code>id</code> and an integer <code>label</code>. Do not include the input text.</p>
 <pre class="task-example"><code>[
   {"id": "example-id", "label": 2}
 ]</code></pre>
-<h3>Competition Platform</h3>
-<p>Codabench is under consideration; the platform has not yet been confirmed. Submissions will open at a later date, and the platform link will be posted here.</p>
-<p><strong>Submission limits and final leaderboard scoring:</strong> To be released.</p>
+<h3 id="competition-platform">Competition Platform</h3>
+<p><a href="https://www.codabench.org/competitions/18996/">Join the Task 1 competition and submit predictions on Codabench</a>.</p>
+<p><strong>One registered account per team.</strong> Each team must use the single Codabench account specified in its registration to request access and submit predictions. Registered accounts have been added to the allowlist. The organizers verify each request against the registration records. Requests from accounts not on the registration list will not be approved.</p>
+<p>For details, see the <strong>Overview</strong>, <strong>Data</strong>, <strong>Evaluation</strong>, <strong>Submission</strong> and <strong>Terms</strong> tabs under <strong>Get Started</strong> on Codabench. Check <a href="https://www.codabench.org/competitions/18996/#/phases-tab">Phases</a> for the Phase 1 evaluation window and <strong>Submission</strong> for the final submission deadline.</p>
 </section>
 <section id="rules" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Competition Rules</h2>
-<p>These proposed rules apply to both evaluation phases. They are subject to confirmation before submissions open.</p>
+<p>Before submitting, review the rules below and the <a href="#competition-platform">competition instructions on Codabench</a>.</p>
 <ul>
 <li><strong>Model size and ensembles.</strong> There is no parameter limit for an individual model or for the combined models in an ensemble. Pretrained models are allowed.</li>
 <li><strong>Training data and augmentation.</strong> Use only the official training set and augmentations derived from it as task data. There is no restriction on the choice of augmentation method or model within this boundary. For example, you may use open-source LLMs or proprietary APIs to paraphrase or rewrite official training texts. Do not introduce external data sources.</li>
 <li><strong>Test data are for evaluation only.</strong> Neither phase's test examples, predicted pseudo-labels, nor derivatives of test examples may be used for training, fine-tuning, unsupervised adaptation or data augmentation. Do not look up individual test examples to recover their labels. Phase 1 score feedback does not change these restrictions.</li>
-<li><strong>One text per prediction.</strong> Each prediction takes one test record's text and, optionally, its provided language field, and returns one label. Independent predictions may run in parallel, but do not pass multiple test texts to the detector together as a single input, compare test examples, reconstruct source groups, or adjust predictions using test-set statistics.</li>
+<li><strong>One text per prediction.</strong> Each prediction uses only the text of one test record and returns one label. Independent predictions may run in parallel, but do not pass multiple test texts to the detector together as a single input, compare test examples, reconstruct source groups, or adjust predictions using test-set statistics.</li>
 <li><strong>Rule-based methods.</strong> You may use features such as formatting artifacts if you identify them and define the rules using the official training set. At evaluation time, you may apply those fixed rules to each text, but may not discover or tune features or rules on test data. Provide a statistical script that measures how often the features occur in the official training set and allows the organizers to verify the rules. Submissions whose rules cannot be verified on the training set will be disqualified.</li>
 <li><strong>LLM APIs and retrieval.</strong> You may call an LLM API to classify a single input. Do not use web search, retrieval-augmented generation (RAG), or other external information sources at inference time. If you use an LLM API for prediction, retain the requests, responses, model version and settings for possible audit.</li>
 </ul>
@@ -238,7 +241,7 @@ button{font-family:inherit}
 <tbody>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Call for participation and registration opens</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">November 5, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Task 1 guidelines and training data released</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><time datetime="2026-12-01">December 1, 2026</time></td></tr>
-<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Phase 1 evaluation (tentative)</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><time datetime="{{phase1Start}}">{{phase1StartLabel}}</time> to <time datetime="{{phase2Start}}">{{phase2StartLabel}}</time>, 2026</td></tr>
+<tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Phase 1 evaluation</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><a href="https://www.codabench.org/competitions/18996/#/phases-tab">See Phases on Codabench</a></td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Phase 2 evaluation (tentative)</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400"><time datetime="{{phase2Start}}">{{phase2StartLabel}}</time> to <time datetime="{{phase2End}}">{{phase2EndLabel}}</time>, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">Leaderboard release and call for system papers</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">December 30, 2026</td></tr>
 <tr style="border-bottom: 1px solid #CECFD1"><th scope="row" style="padding: 14px 12px; text-align: left; font-weight: 400">System paper submission</th><td style="padding: 14px 12px; white-space: nowrap; font-weight: 400">January 10, 2027</td></tr>
@@ -247,12 +250,12 @@ button{font-family:inherit}
 </tbody>
 </table>
 </div>
-<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #5A616B">The task organizers will announce the exact opening and transition times for the two evaluation phases separately. Dates are subject to change.</p>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #5A616B">The Phase 1 opening and closing times are listed on Codabench. The Phase 2 window is tentative.</p>
 <p style="margin: 12px 0 0; font-size: 16px; font-weight: 700">Final results and system papers are due at 11:59 pm AoE (UTC−12) on their respective deadlines.</p>
 </section>
 <section id="registration" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">Registration</h2>
-<p style="margin: 0 0 12px; font-size: 17px; line-height: 1.7">Registration is now open. Please complete the registration form to participate in the shared task. We encourage participants to register before the Phase 1 test data are released. Registration will remain open throughout the evaluation period and will close after the results submission deadline on <strong>December 25, 2026</strong>.</p>
+<p style="margin: 0 0 12px; font-size: 17px; line-height: 1.7">Registration is open. Complete the registration form before requesting access to the <a href="#competition-platform">Codabench competition</a>. Registration will remain open throughout the evaluation period and will close after the results submission deadline on <strong>December 25, 2026</strong>.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.7"><strong>Registration:</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdShPVlYQWpoEX8dprhiZihku5k8KYZj4bxviREqb-vY2uwkg/viewform?usp=header">Register via Google Form</a></p>
 <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #5A616B">If Google Forms is inaccessible from mainland China, please use this <a href="https://alidocs.dingtalk.com/notable/share/form/v01X3lE8GK1j1x7gOJb_LMORhxZ_HSFMwJA?source=link">alternative registration form</a>.</p>
 </section>
@@ -281,10 +284,11 @@ button{font-family:inherit}
 <section id="faq" class="task-details task-faq" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">FAQ</h2>
 <details><summary>Where do I register?</summary><p>Use the forms in <a href="#registration">Registration</a>. An alternative form is available if Google Forms is inaccessible.</p></details>
-<details><summary>Where can I download the training data?</summary><p>Use the <a href="#downloads">Data Downloads</a> section above. Download the <code>train.json</code> attachment, which is ready to use without extracting an archive.</p></details>
+<details><summary>Where can I download the data?</summary><p>Download <code>train.json</code> and the Phase 1 test file <code>testp1.json</code> from <a href="#downloads">Data Downloads</a>. Both are uncompressed JSON files.</p></details>
+<details><summary>Which Codabench account can I use?</summary><p>Use the single account specified in your team's registration. See <a href="#competition-platform">Competition Platform</a> for the account verification process.</p></details>
 <details><summary>Is there a separate validation set?</summary><p>No. For local validation, split the training file by <code>group_id</code>. Both test phases are reserved for evaluation.</p></details>
-<details><summary>How do the two test phases differ?</summary><p>Under the proposed protocol, Phase 1 provides score feedback and Phase 2 determines the final ranking. Both phases use the same prediction format.</p></details>
-<details><summary>Do test files include labels or group IDs?</summary><p>No. The test files provide only <code>id</code>, <code>lang</code> and <code>text</code>. Do not infer labels by grouping test records.</p></details>
+<details><summary>How do the two test phases differ?</summary><p>Phase 1 provides score feedback and Phase 2 determines the final ranking. Both phases use the same prediction format.</p></details>
+<details><summary>Do test files include labels, language tags or group IDs?</summary><p>No. The test files provide only <code>id</code> and <code>text</code>. Do not infer labels by grouping test records.</p></details>
 </section>
 <section id="references" class="task-details" style="padding-top: clamp(40px, 5vw, 60px)">
 <h2 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid #CECFD1; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700">References</h2>
@@ -331,24 +335,14 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const t = (n) => () => this.setState({ menu: this.state.menu === n ? null : n });
-    const phase1Start = '2026-12-18';
     const phase2Start = '2026-12-23';
     const phase2End = '2026-12-25';
     const formatDay = (date) => new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
-    const today = new Date();
-    const calendarDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    const daysUntilPhase1 = (Date.parse(phase1Start) - calendarDay) / 86400000;
-    const phase1Countdown = daysUntilPhase1 > 0
-      ? `In ${daysUntilPhase1} ${daysUntilPhase1 === 1 ? 'day' : 'days'}`
-      : daysUntilPhase1 === 0 ? 'Scheduled for today' : 'Check Latest News for updates';
     return {
-      phase1Start,
       phase2Start,
       phase2End,
-      phase1StartLabel: formatDay(phase1Start),
       phase2StartLabel: formatDay(phase2Start),
       phase2EndLabel: formatDay(phase2End),
-      phase1Countdown,
       tasksOpen: s.menu === 'tasks',
       tasksExpanded: s.menu === 'tasks' ? 'true' : 'false',
       toggleTasks: t('tasks'),
