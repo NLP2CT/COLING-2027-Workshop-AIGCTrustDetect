@@ -130,7 +130,7 @@ button{font-family:inherit}
 <li style="margin-bottom: 12px"><strong>Predict one text at a time.</strong> For each prediction, the detector must accept a single text and return one label. It must work on that text alone, as it would in real-world use. Batch processing of the entire test set is not permitted.</li>
 <li style="margin-bottom: 12px"><strong>Derive rule-based features from training data only.</strong> Teams must not use the test set to discover features for their rules. Teams using rule-based methods must provide statistical scripts demonstrating that the features are observable in the official training set. If the features cannot be verified on that set, the team's score will be invalidated.</li>
 <li style="margin-bottom: 12px"><strong>No external data or online retrieval.</strong> Teams must not use retrieval-augmented generation (RAG), web searches or any other external data source. They may call a large language model API to classify the input text directly, provided no external information is introduced.</li>
-<li><strong>Retain complete API logs.</strong> Teams that use an LLM API for detection must retain every prompt and response for possible audit.</li>
+<li><strong>Retain complete API logs.</strong> If you use an external API during evaluation, record the provider, model version and settings. For each test record, retain the full inference log in execution order, including every request and response, retries, any reasoning summaries or tool-call records returned by the API, and the final predicted label. Preserve the inputs and outputs so organizers can check whether external information was introduced.</li>
 </ol>
 </section>
 <section id="evaluation" style="padding-top: clamp(40px, 5vw, 60px)">
@@ -152,7 +152,7 @@ Save the array as <code>prediction.json</code>. Place it at the root of a ZIP ar
 <li style="margin-top: 12px"><strong>Reproducibility package (top-ranked teams only).</strong> After the final evaluation, only top-ranked teams must submit the following materials so the organizers can reproduce their results:
 <ol style="margin: 8px 0; padding-left: 24px">
 <li><strong>Final results.</strong> Include the exact <code>prediction.json</code> file from your final Codabench submission.</li>
-<li><strong>Source code.</strong> Provide the code used to generate those predictions.</li>
+<li><strong>Source code.</strong> Submit the code used to generate your final predictions. If you used an external API, include the provider and model details and the complete evaluation logs specified in the <a href="#competition-rules">Competition Rules</a>.</li>
 <li><strong>README and technical overview.</strong> In a short README, list the dependencies and commands needed to reproduce the predictions. In a brief technical overview, describe your method and its key settings.</li>
 </ol>
 Email the package directly to <a href="mailto:nlp2ct.zeyu@gmail.com">nlp2ct.zeyu@gmail.com</a> and include your registered team name in the subject line. Do not include these supporting materials in the prediction ZIP uploaded to Codabench.</li>
